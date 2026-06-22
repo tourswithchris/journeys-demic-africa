@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demic Africa — Private Journeys</title>
+<meta name="description" content="Private safaris across East Africa, arranged one traveller at a time. By appointment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,440;0,9..144,560;0,9..144,650;1,9..144,440&family=Inter:wght@300;400;500;600&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --obsidian:#14140F;
+    --obsidian-2:#1B1C15;
+    --bone:#EDE6D6;
+    --bone-dim:#C9C2AE;
+    --gold:#B98A3D;
+    --gold-soft:#D9B679;
+    --acacia:#3A4A3E;
+    --terracotta:#A9594B;
+    --hairline:rgba(237,230,214,0.16);
+    --hairline-strong:rgba(237,230,214,0.28);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--obsidian);
+    color:var(--bone);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  h1,h2,h3{font-family:'Fraunces',serif; margin:0; font-weight:560; letter-spacing:-0.01em;}
+  .mono{font-family:'DM Mono',monospace;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+  a{color:inherit;}
+  ::selection{background:var(--gold); color:var(--obsidian);}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    padding:26px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+    mix-blend-mode:difference;
+  }
+  .brand{font-family:'Fraunces',serif; font-size:18px; letter-spacing:0.08em; font-weight:500; text-transform:uppercase;}
+  .nav-links{display:flex; gap:36px; font-size:12.5px; letter-spacing:0.10em; text-transform:uppercase;}
+  .nav-links a{text-decoration:none; opacity:0.85;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{display:none;}
+  @media (max-width:720px){ .nav-links{display:none;} }
+
+  /* ---------- hero / parallax viewfinder ---------- */
+  .hero{
+    position:relative; height:100vh; min-height:640px;
+    display:flex; align-items:flex-end;
+    overflow:hidden;
+  }
+  .scene{position:absolute; inset:0; overflow:hidden;}
+  .layer{position:absolute; inset:-10% -10%; will-change:transform;}
+  .sky{background:
+      radial-gradient(ellipse 70% 50% at 70% 10%, #6b4a2a 0%, transparent 55%),
+      linear-gradient(180deg, #2c1f14 0%, #16140f 45%, #14140F 100%);
+  }
+  .sun{position:absolute; top:14%; right:18%; width:140px; height:140px; border-radius:50%;
+       background:radial-gradient(circle, #E9C27D 0%, #B98A3D 55%, rgba(185,138,61,0) 75%);
+       filter:blur(1px);}
+  .mountains{bottom:0; height:42%;}
+  .mountains svg{width:100%; height:100%; display:block;}
+  .midground{bottom:0; height:30%;}
+  .midground svg{width:100%; height:100%; display:block;}
+  .foreground{bottom:-2%; height:26%;}
+  .foreground svg{width:100%; height:100%; display:block;}
+  .grain{position:absolute; inset:0; opacity:0.05; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .vignette{position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse 90% 80% at 50% 45%, transparent 50%, rgba(0,0,0,0.55) 100%);}
+
+  .viewfinder{position:absolute; inset:34px; pointer-events:none; z-index:5;}
+  .vf-corner{position:absolute; width:34px; height:34px; border-color:var(--gold-soft);}
+  .vf-corner.tl{top:0; left:0; border-top:1.5px solid; border-left:1.5px solid;}
+  .vf-corner.tr{top:0; right:0; border-top:1.5px solid; border-right:1.5px solid;}
+  .vf-corner.bl{bottom:0; left:0; border-bottom:1.5px solid; border-left:1.5px solid;}
+  .vf-corner.br{bottom:0; right:0; border-bottom:1.5px solid; border-right:1.5px solid;}
+  .vf-readout{position:absolute; top:6px; right:50px; font-size:11px; letter-spacing:0.08em; color:var(--gold-soft); opacity:0.85;}
+  .vf-readout.left{left:50px; right:auto;}
+
+  .hero-content{position:relative; z-index:6; width:100%; padding-bottom:9vh;}
+  .eyebrow{font-family:'DM Mono',monospace; font-size:12px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-soft); margin-bottom:22px; display:flex; align-items:center; gap:12px;}
+  .eyebrow::before{content:""; width:28px; height:1px; background:var(--gold-soft); display:inline-block;}
+  .hero h1{font-size:clamp(42px,8vw,108px); line-height:0.98; color:var(--bone); max-width:920px;}
+  .hero h1 em{font-style:italic; color:var(--gold-soft); font-weight:440;}
+  .hero-sub{margin-top:26px; max-width:480px; font-size:16.5px; line-height:1.65; color:var(--bone-dim); font-weight:300;}
+  .hero-actions{margin-top:40px; display:flex; gap:18px; flex-wrap:wrap; align-items:center;}
+  .scroll-cue{position:absolute; bottom:28px; right:32px; z-index:6; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.15em; color:var(--bone-dim); display:flex; flex-direction:column; align-items:center; gap:10px;}
+  .scroll-cue .line{width:1px; height:46px; background:linear-gradient(to bottom, var(--gold-soft), transparent); animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:0.3;} 50%{opacity:1;}}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 28px; border-radius:2px;
+    font-family:'DM Mono',monospace; font-size:12.5px; letter-spacing:0.10em; text-transform:uppercase;
+    text-decoration:none; cursor:pointer; border:1px solid transparent;
+    transition:all .35s ease;
+  }
+  .btn-primary{background:var(--gold-soft); color:var(--obsidian);}
+  .btn-primary:hover{background:var(--bone);}
+  .btn-ghost{border-color:var(--hairline-strong); color:var(--bone);}
+  .btn-ghost:hover{border-color:var(--bone); background:rgba(237,230,214,0.05);}
+
+  /* ---------- sections common ---------- */
+  section{position:relative; padding:130px 0;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:40px; margin-bottom:64px; flex-wrap:wrap;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(30px,4vw,46px); max-width:640px; line-height:1.08;}
+  .section-note{font-size:14px; color:var(--bone-dim); max-width:280px; line-height:1.6; font-weight:300;}
+  .hr{height:1px; background:var(--hairline); width:100%;}
+
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- manifesto ---------- */
+  .manifesto{background:var(--obsidian-2); border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline);}
+  .manifesto-quote{font-size:clamp(24px,3.4vw,40px); line-height:1.32; font-weight:440; max-width:920px;}
+  .manifesto-quote .accent{color:var(--gold-soft); font-style:italic;}
+  .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:80px; background:var(--hairline); border:1px solid var(--hairline);}
+  .pillar{background:var(--obsidian-2); padding:36px 30px;}
+  .pillar .mono{font-size:11px; letter-spacing:0.12em; color:var(--gold-soft); display:block; margin-bottom:18px;}
+  .pillar h3{font-size:20px; margin-bottom:12px; font-weight:560;}
+  .pillar p{font-size:14.5px; color:var(--bone-dim); line-height:1.65; font-weight:300; margin:0;}
+  @media (max-width:760px){.pillars{grid-template-columns:1fr;}}
+
+  /* ---------- field notes / journeys ---------- */
+  .notes{display:flex; flex-direction:column;}
+  .note{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px;
+    padding:56px 0; border-top:1px solid var(--hairline); align-items:center;
+  }
+  .note:last-child{border-bottom:1px solid var(--hairline);}
+  .note-art{position:relative; aspect-ratio:4/3; border-radius:2px; overflow:hidden; background:var(--obsidian-2);}
+  .note-art svg{width:100%; height:100%; display:block;}
+  .note-index{font-family:'DM Mono',monospace; font-size:13px; color:var(--gold-soft); letter-spacing:0.1em; margin-bottom:18px; display:block;}
+  .note-coords{font-family:'DM Mono',monospace; font-size:12px; color:var(--bone-dim); letter-spacing:0.04em; margin-bottom:6px; display:block;}
+  .note h3{font-size:clamp(24px,3vw,34px); margin-bottom:16px; font-weight:560;}
+  .note p{font-size:15px; line-height:1.7; color:var(--bone-dim); font-weight:300; max-width:480px; margin:0 0 28px;}
+  @media (max-width:820px){ .note{grid-template-columns:1fr; gap:28px;} }
+
+  /* ---------- trust strip ---------- */
+  .trust{padding:60px 0; border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); background:var(--obsidian-2);}
+  .trust-row{display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap;}
+  .trust-rating{display:flex; align-items:center; gap:16px;}
+  .trust-rating .num{font-family:'Fraunces',serif; font-size:34px; color:var(--gold-soft);}
+  .trust-rating .lbl{font-size:12.5px; color:var(--bone-dim); line-height:1.5; max-width:220px; font-weight:300;}
+  .trust-quote{font-style:italic; font-size:15px; color:var(--bone-dim); max-width:460px; line-height:1.6; font-weight:300;}
+
+  /* ---------- inquiry form ---------- */
+  .inquiry{background:var(--obsidian-2);}
+  .inquiry-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:70px;}
+  @media (max-width:900px){ .inquiry-grid{grid-template-columns:1fr;} }
+  .inquiry-aside h2{font-size:clamp(30px,3.6vw,44px); line-height:1.1; margin-bottom:22px;}
+  .inquiry-aside p{color:var(--bone-dim); font-size:15px; line-height:1.7; font-weight:300; max-width:380px;}
+  .aside-meta{margin-top:46px; display:flex; flex-direction:column; gap:18px;}
+  .aside-meta div{display:flex; gap:14px; font-size:13.5px; color:var(--bone-dim); font-weight:300;}
+  .aside-meta .mono{color:var(--gold-soft); min-width:120px;}
+
+  form{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .field{display:flex; flex-direction:column; gap:9px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--bone-dim);}
+  .field input, .field select, .field textarea{
+    background:transparent; border:none; border-bottom:1px solid var(--hairline-strong);
+    color:var(--bone); font-family:'Inter',sans-serif; font-size:15px; padding:10px 2px;
+    outline:none; transition:border-color .25s ease;
+  }
+  .field select{ -webkit-appearance:none; appearance:none; cursor:pointer;}
+  .field select option{background:var(--obsidian); color:var(--bone);}
+  .field input::placeholder, .field textarea::placeholder{color:rgba(237,230,214,0.32);}
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--gold-soft);}
+  .field textarea{resize:vertical; min-height:84px; font-family:'Inter',sans-serif;}
+
+  .chip-group{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    border:1px solid var(--hairline-strong); padding:9px 16px; border-radius:20px;
+    font-size:12.5px; letter-spacing:0.03em; cursor:pointer; user-select:none;
+    transition:all .25s ease; color:var(--bone-dim);
+  }
+  .chip input{display:none;}
+  .chip.active, .chip:has(input:checked){background:var(--gold-soft); color:var(--obsidian); border-color:var(--gold-soft);}
+
+  .submit-row{grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; margin-top:14px; flex-wrap:wrap; gap:18px;}
+  .submit-note{font-size:12px; color:var(--bone-dim); font-weight:300; max-width:300px;}
+  .form-status{grid-column:1/-1; font-family:'DM Mono',monospace; font-size:13px; color:var(--gold-soft); min-height:18px;}
+
+  /* ---------- footer ---------- */
+  footer{padding:70px 0 40px; border-top:1px solid var(--hairline);}
+  .foot-row{display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; padding-bottom:48px;}
+  .foot-col h4{font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-soft); margin-bottom:18px; font-weight:400;}
+  .foot-col a, .foot-col p{display:block; font-size:13.5px; color:var(--bone-dim); text-decoration:none; margin-bottom:10px; font-weight:300;}
+  .foot-col a:hover{color:var(--bone);}
+  .aside-meta a{text-decoration:none; font-weight:400; color:var(--bone-dim); transition:color .25s ease;}
+  .aside-meta a:hover{color:var(--gold-soft);}
+
+  .wa-float{
+    position:fixed; bottom:26px; left:26px; z-index:60;
+    display:flex; align-items:center; gap:10px;
+    background:var(--gold-soft); color:var(--obsidian); text-decoration:none;
+    padding:13px 18px; border-radius:30px; font-family:'DM Mono',monospace;
+    font-size:12px; letter-spacing:0.05em; box-shadow:0 8px 24px rgba(0,0,0,0.4);
+    transition:transform .25s ease, background .25s ease;
+  }
+  .wa-float:hover{transform:translateY(-2px); background:var(--bone);}
+  .wa-float .dot{width:8px; height:8px; border-radius:50%; background:var(--acacia); animation:pulse 2.4s ease-in-out infinite;}
+  @media (max-width:600px){ .wa-float span.label{display:none;} .wa-float{padding:13px;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Demic Africa</div>
+  <div class="nav-links">
+    <a href="#journeys">Journeys</a>
+    <a href="#difference">The Difference</a>
+    <a href="#inquiry">Private Inquiry</a>
+    <a href="https://demicafrica.com" target="_blank" rel="noopener">Journal ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="scene">
+    <div class="layer sky" data-speed="0.08">
+      <div class="sun"></div>
+    </div>
+    <div class="layer mountains" data-speed="0.18">
+      <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+        <polygon points="0,300 0,160 180,60 340,150 520,40 700,140 900,70 1100,160 1260,90 1440,170 1440,300" fill="#2a2418"/>
+        <polygon points="0,300 0,210 220,140 460,200 680,120 920,190 1180,130 1440,200 1440,300" fill="#1d1a12" opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="layer midground" data-speed="0.32">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <polygon points="0,220 0,150 240,150 240,90 260,90 260,150 1440,150 1440,220" fill="#171510" opacity="0.85"/>
+        <ellipse cx="1150" cy="205" rx="220" ry="30" fill="#14140F"/>
+      </svg>
+    </div>
+    <div class="layer foreground" data-speed="0.55">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path d="M0,220 L0,120 C180,80 260,150 340,110 C420,70 470,130 560,95 C660,55 720,140 820,100 C920,60 1000,150 1120,110 C1240,70 1340,140 1440,110 L1440,220 Z" fill="#0e0d09"/>
+      </svg>
+    </div>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <div class="viewfinder">
+    <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+    <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+    <span class="vf-readout left mono">N 1° 24′ S · E 35° 00′</span>
+    <span class="vf-readout mono" id="vf-clock">NAIROBI · 06:14</span>
+  </div>
+
+  <div class="wrap hero-content">
+    <div class="eyebrow">Private Journeys · By Appointment Only</div>
+    <h1>Africa,<br>arranged<br><em>around you.</em></h1>
+    <p class="hero-sub">Bespoke safaris across Kenya, Tanzania &amp; Uganda — built one traveller at a time by people who live where you're going. Never an itinerary off a shelf.</p>
+    <div class="hero-actions">
+      <a href="#inquiry" class="btn btn-primary">Begin a Private Inquiry</a>
+      <a href="#journeys" class="btn btn-ghost">View the Journeys</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+</header>
+
+<section id="difference" class="manifesto">
+  <div class="wrap">
+    <div class="eyebrow reveal">Why Demic</div>
+    <p class="manifesto-quote reveal">A safari isn't a departure date you choose from a list. It's a tent held at the right camp before you've asked for it, a ranger who already knows your name, and <span class="accent">a crossing timed to a migration almost no one else is watching.</span></p>
+
+    <div class="pillars">
+      <div class="pillar reveal">
+        <span class="mono">01 — ACCESS</span>
+        <h3>Private, not packaged</h3>
+        <p>Owner-run camps, light aircraft on standby, and conservancy land most operators can't reach — held for one party at a time.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="mono">02 — SOVEREIGNTY</span>
+        <h3>Run by people who live here</h3>
+        <p>Our designers and guides are based in East Africa year-round. Every recommendation comes from people, not a catalogue.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="mono">03 — PACE</span>
+        <h3>Considered, not crammed</h3>
+        <p>Fewer camps, longer stays, real margin in the schedule — so the continent has room to surprise you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journeys">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">Field Notes</div>
+        <h2 class="reveal">Three journeys our travellers return to, told the way our guides log them.</h2>
+      </div>
+      <div class="section-note reveal">Each is a starting point, not a fixed package — every detail below is rebuilt around your dates, party and interests.</div>
+    </div>
+
+    <div class="notes">
+      <div class="note reveal">
+        <div class="note-art">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#241d12"/>
+            <rect width="400" height="180" fill="#3a2c1a"/>
+            <ellipse cx="320" cy="60" rx="46" ry="46" fill="#D9B679" opacity="0.8"/>
+            <rect y="180" width="400" height="120" fill="#1c1810"/>
+            <path d="M0,210 Q100,190 200,205 T400,195 V300 H0 Z" fill="#15110a"/>
+          </svg>
+        </div>
+        <div>
+          <span class="note-index mono">FIELD NOTE 01</span>
+          <span class="note-coords mono">1.4061° S, 35.0078° E — MAASAI MARA, KENYA</span>
+          <h3>The Crossing</h3>
+          <p>A private camp positioned ahead of the wildebeest migration, with your own vehicle, tracker and guide for the duration — timed to the river crossings, not a brochure's calendar.</p>
+          <a href="#inquiry" class="btn btn-ghost">Request this Itinerary</a>
+        </div>
+      </div>
+
+      <div class="note reveal">
+        <div class="note-art">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#1c2419"/>
+            <ellipse cx="200" cy="260" rx="260" ry="90" fill="#2a3a2a"/>
+            <ellipse cx="200" cy="250" rx="170" ry="55" fill="#16170f"/>
+            <circle cx="320" cy="55" r="40" fill="#E9C27D" opacity="0.7"/>
+          </svg>
+        </div>
+        <div>
+          <span class="note-index mono">FIELD NOTE 02</span>
+          <span class="note-coords mono">3.2000° S, 35.4900° E — NGORONGORO, TANZANIA</span>
+          <h3>The Crater Table</h3>
+          <p>Breakfast set at the rim before the rest of the crater wakes — then a descent into a caldera holding one of the densest concentrations of wildlife left on the continent.</p>
+          <a href="#inquiry" class="btn btn-ghost">Request this Itinerary</a>
+        </div>
+      </div>
+
+      <div class="note reveal">
+        <div class="note-art">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#221a14"/>
+            <polygon points="120,180 200,60 280,180" fill="#EDE6D6" opacity="0.85"/>
+            <polygon points="150,180 200,100 250,180" fill="#14140F"/>
+            <rect y="200" width="400" height="100" fill="#171109"/>
+          </svg>
+        </div>
+        <div>
+          <span class="note-index mono">FIELD NOTE 03</span>
+          <span class="note-coords mono">2.6520° S, 37.2606° E — AMBOSELI, KENYA</span>
+          <h3>Beneath Kilimanjaro</h3>
+          <p>Territory still walked by the region's rare super-tuskers, shadowed by Africa's tallest peak. Private vehicle, no shared sightings, no fixed return time.</p>
+          <a href="#inquiry" class="btn btn-ghost">Request this Itinerary</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap trust-row">
+    <div class="trust-rating reveal">
+      <div class="num">5.0</div>
+      <div class="lbl">Verified across Trustpilot, TripAdvisor &amp; SafariBookings</div>
+    </div>
+    <p class="trust-quote reveal">"Well worth every penny — professional, knowledgeable, and warm enough that by the end we were calling him Uncle Peter."</p>
+  </div>
+</div>
+
+<section id="inquiry" class="inquiry">
+  <div class="wrap inquiry-grid">
+    <div class="inquiry-aside">
+      <div class="eyebrow reveal">By Appointment</div>
+      <h2 class="reveal">Tell us where<br>you'd like to disappear to.</h2>
+      <p class="reveal">A travel designer replies personally within one business day — never an autoresponder, never a quote off a template.</p>
+      <div class="aside-meta reveal">
+        <div><span class="mono">DESK</span><span>Nairobi, Kenya</span></div>
+        <div><span class="mono">WHATSAPP</span><a href="https://wa.me/254733884457" target="_blank" rel="noopener">+254 733 884 457</a></div>
+        <div><span class="mono">EMAIL</span><a href="mailto:concierge@demicafrica.com">concierge@demicafrica.com</a></div>
+      </div>
+    </div>
+
+    <form id="inquiry-form" class="reveal" action="https://formsubmit.co/concierge@demicafrica.com" method="POST">
+      <input type="hidden" name="_subject" value="New private safari inquiry — demicafrica.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" placeholder="Your name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@email.com" required>
+      </div>
+      <div class="field">
+        <label for="whatsapp">WhatsApp / phone</label>
+        <input id="whatsapp" name="whatsapp" type="text" placeholder="+1 ...">
+      </div>
+      <div class="field">
+        <label for="window">Preferred travel window</label>
+        <input id="window" name="window" type="text" placeholder="e.g. June 2027, flexible">
+      </div>
+      <div class="field">
+        <label for="party">Party size</label>
+        <select id="party" name="party">
+          <option value="">Select</option>
+          <option>Solo traveller</option>
+          <option>Couple</option>
+          <option>Family (3–6)</option>
+          <option>Group (7+)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="budget">Indicative budget, per person</label>
+        <select id="budget" name="budget">
+          <option value="">Select a range</option>
+          <option>$5,000 – $10,000</option>
+          <option>$10,000 – $25,000</option>
+          <option>$25,000 – $50,000</option>
+          <option>$50,000+</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label>Interests</label>
+        <div class="chip-group">
+          <label class="chip"><input type="checkbox" name="interest" value="Private Air"> Private Air</label>
+          <label class="chip"><input type="checkbox" name="interest" value="Conservation Access"> Conservation Access</label>
+          <label class="chip"><input type="checkbox" name="interest" value="Culinary"> Culinary</label>
+          <label class="chip"><input type="checkbox" name="interest" value="Photography"> Photography</label>
+          <label class="chip"><input type="checkbox" name="interest" value="Family Legacy"> Family Legacy Trip</label>
+          <label class="chip"><input type="checkbox" name="interest" value="Honeymoon"> Honeymoon</label>
+        </div>
+      </div>
+
+      <div class="field full">
+        <label for="notes">Anything we should know</label>
+        <textarea id="notes" name="notes" placeholder="Occasions, mobility needs, places you've already loved or want to avoid..."></textarea>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="btn btn-primary">Submit Private Inquiry</button>
+        <span class="submit-note">No spam, no mailing list by default — this goes straight to a travel designer.</span>
+      </div>
+      <div class="form-status" id="form-status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-col" style="max-width:280px;">
+        <h4>Demic Africa</h4>
+        <p>Private safaris and sovereign journeys across East Africa. Based in Nairobi.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#journeys">Journeys</a>
+        <a href="#difference">The Difference</a>
+        <a href="#inquiry">Private Inquiry</a>
+      </div>
+      <div class="foot-col">
+        <h4>Elsewhere</h4>
+        <a href="https://demicafrica.com" target="_blank" rel="noopener">Main Site &amp; Journal ↗</a>
+        <a href="https://www.instagram.com/demicafrica/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="ride.demicafrica.com" target="_blank" rel="noopener">Airport Transfers ↗</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:concierge@demicafrica.com">concierge@demicafrica.com</a>
+        <a href="https://wa.me/254733884457" target="_blank" rel="noopener">WhatsApp Concierge</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Demic Africa. Private journeys, arranged by appointment.</span>
+      <span class="mono">1.2921° S, 36.8219° E — NAIROBI</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/254733884457" target="_blank" rel="noopener">
+  <span class="dot"></span><span class="label">WhatsApp Concierge</span>
+</a>
+
+<script>
+  // Parallax scroll for layered scene
+  const layers = document.querySelectorAll('.layer');
+  const hero = document.querySelector('.hero');
+  function onScroll(){
+    const y = window.scrollY;
+    const heroH = hero.offsetHeight;
+    if (y < heroH){
+      layers.forEach(l => {
+        const speed = parseFloat(l.dataset.speed || 0);
+        l.style.transform = `translateY(${y * speed}px)`;
+      });
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  // Chip active state fallback for browsers without :has()
+  document.querySelectorAll('.chip input').forEach(inp => {
+    inp.addEventListener('change', () => inp.closest('.chip').classList.toggle('active', inp.checked));
+  });
+
+  // Live "field clock" readout — cosmetic, East Africa Time
+  function updateClock(){
+    const el = document.getElementById('vf-clock');
+    if(!el) return;
+    const eat = new Date(new Date().toLocaleString('en-US', {timeZone:'Africa/Nairobi'}));
+    const hh = String(eat.getHours()).padStart(2,'0');
+    const mm = String(eat.getMinutes()).padStart(2,'0');
+    el.textContent = `NAIROBI · ${hh}:${mm}`;
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  // Form submit — sends directly to concierge@demicafrica.com via FormSubmit (no backend required).
+  // IMPORTANT: the very first submission triggers a one-time confirmation email to
+  // concierge@demicafrica.com — someone must click the activation link in that email
+  // before leads will start arriving. After that, every submission delivers automatically.
+  const form = document.getElementById('inquiry-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.textContent = 'Sending your inquiry...';
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    })
+    .then(res => {
+      if (res.ok) {
+        status.textContent = '✓ Received — a travel designer will reply within one business day.';
+        form.reset();
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      } else {
+        status.textContent = 'Something went wrong — please WhatsApp us directly using the button below.';
+      }
+    })
+    .catch(() => {
+      status.textContent = 'Something went wrong — please WhatsApp us directly using the button below.';
+    });
+  });
+</script>
+</body>
+</html>
